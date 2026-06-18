@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FloSports Generational Game Show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#0B131C; --navy:#152538; --navy2:#1E344E;
+    --teal:#00B4D8; --teal-glow:#23c9ea; --gold:#F4A20C; --white:#F4F8FB;
+    --muted:#7C92A6; --line:#26405A; --green:#34C759; --red:#FF4D4D; --purple:#9B5DE5;
+    --used:#16242F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:
+      radial-gradient(ellipse 120% 80% at 50% -10%, #1d344e 0%, transparent 60%),
+      radial-gradient(ellipse 100% 60% at 50% 110%, #14283a 0%, transparent 55%),
+      var(--dark);
+    background-color:var(--dark);
+    color:var(--white); min-height:100vh; overflow-x:hidden;
+  }
+  .stage{max-width:1400px;margin:0 auto;padding:clamp(16px,2.5vw,36px)}
+
+  .scorebug-top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:20px;flex-wrap:wrap}
+  .brandmark{display:flex;align-items:center;gap:14px}
+  .brandmark .bar{width:6px;height:46px;background:linear-gradient(var(--teal),var(--gold));border-radius:3px;box-shadow:0 0 18px rgba(0,180,216,.6)}
+  .brandmark h1{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.5px;font-size:clamp(20px,2.6vw,34px);line-height:.95;text-transform:uppercase}
+  .brandmark h1 span{color:var(--teal)}
+  .brandmark .sub{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+  .header-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  .btn{font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.5px;cursor:pointer;border:none;border-radius:10px;padding:11px 18px;font-size:13px;text-transform:uppercase;transition:transform .12s ease, box-shadow .2s ease, background .2s ease, filter .2s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+  .btn-ghost:hover{color:var(--white);border-color:var(--teal)}
+  .btn-teal{background:var(--teal);color:#04222c;box-shadow:0 6px 20px rgba(0,180,216,.35)}
+  .btn-teal:hover{background:var(--teal-glow);box-shadow:0 8px 26px rgba(0,180,216,.5)}
+  .btn-gold{background:var(--gold);color:#3a2700;box-shadow:0 6px 20px rgba(244,162,12,.3)}
+  .btn-gold:hover{filter:brightness(1.08)}
+  .hidden{display:none!important}
+
+  .hub-wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,60px) clamp(16px,2.5vw,36px);text-align:center}
+  .hub-kicker{font-family:'Archivo';font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-size:13px;margin-bottom:14px}
+  .hub-title{font-family:'Anton';font-size:clamp(40px,7vw,84px);text-transform:uppercase;line-height:.9;margin-bottom:14px}
+  .hub-title span{color:var(--gold)}
+  .hub-lede{color:var(--muted);font-size:16px;margin-bottom:42px;line-height:1.5}
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;text-align:left}
+  .game-card{background:linear-gradient(180deg,var(--navy) 0%,#0f1f30 100%);border:1.5px solid var(--line);border-radius:18px;padding:26px 24px;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s ease, box-shadow .25s ease, border-color .25s ease}
+  .game-card:hover{transform:translateY(-5px);border-color:var(--teal);box-shadow:0 16px 40px rgba(0,180,216,.22)}
+  .game-card:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .game-card .accent{position:absolute;top:0;left:0;width:100%;height:5px}
+  .game-card .gnum{font-family:'Anton';font-size:15px;color:var(--muted);letter-spacing:1px}
+  .game-card h3{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:21px;margin:8px 0 10px;line-height:1.05}
+  .game-card p{color:var(--muted);font-size:13.5px;line-height:1.5}
+  .game-card .tag{display:inline-block;margin-top:14px;font-family:'Archivo';font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+  .hub-foot{margin-top:34px;color:var(--muted);font-size:12.5px;line-height:1.6;max-width:620px;margin-left:auto;margin-right:auto}
+
+  .lead{font-size:clamp(15px,1.7vw,18px);color:var(--muted);max-width:780px;line-height:1.55;margin-bottom:24px}
+  .lead strong{color:var(--teal)}
+  .section-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .section-head .pill{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px;padding:6px 12px;border-radius:8px;background:var(--navy2);color:var(--teal)}
+  .section-head h2{font-family:'Anton';text-transform:uppercase;font-size:clamp(26px,3.6vw,42px);line-height:1}
+
+  /* BINGO */
+  .bingo-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 22px}
+  .bingo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:760px;margin:0 auto}
+  .bingo-cell{aspect-ratio:1/1;border:1.5px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#16293c 0%,#102031 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;cursor:pointer;font-family:'Archivo';font-weight:700;font-size:clamp(10px,1.15vw,14px);line-height:1.15;color:var(--white);transition:transform .1s ease, background .2s ease, border-color .2s ease, color .2s ease}
+  .bingo-cell:hover{border-color:var(--teal)}
+  .bingo-cell.marked{background:var(--teal);color:#04222c;border-color:var(--teal);transform:scale(.97)}
+  .bingo-cell.free{background:var(--navy2);color:var(--gold);font-family:'Anton';font-size:13px;cursor:default}
+  .bingo-cell.free.marked{background:var(--gold);color:#3a2700}
+  .bingo-banner{text-align:center;font-family:'Anton';font-size:28px;color:var(--gold);margin:18px 0 0;min-height:34px;text-transform:uppercase;letter-spacing:1px}
+
+  /* WAGER */
+  .wager-teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:6px 0 24px}
+  .wcard{background:linear-gradient(180deg,var(--navy) 0%,#0f1f30 100%);border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 20px;position:relative}
+  .wcard .accent{position:absolute;top:0;left:0;width:100%;height:4px;border-radius:16px 16px 0 0}
+  .wcard h4{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:14px;margin-bottom:14px}
+  .guess-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .guess-row label{font-size:13px;font-weight:500}
+  .guess-row .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+  .guess-input{width:84px;display:flex;align-items:center;background:var(--navy2);border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
+  .guess-input input{width:100%;background:transparent;border:none;color:var(--white);font-family:'Archivo';font-weight:700;font-size:15px;padding:8px 4px 8px 10px;text-align:right}
+  .guess-input input:focus{outline:none}
+  .guess-input .pct{padding:0 9px 0 2px;color:var(--muted);font-weight:700;font-size:13px}
+  .wcard .sumline{margin-top:8px;font-size:11.5px;color:var(--muted);text-align:right}
+  .wcard .sumline.bad{color:var(--gold)}
+  .reveal-grid{display:grid;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px;font-size:13.5px}
+  .reveal-grid>div{padding:11px 14px;border-bottom:1px solid var(--line)}
+  .reveal-grid .rg-head{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:11.5px;background:var(--navy);color:var(--muted)}
+  .reveal-grid .rg-gen{font-weight:600;background:rgba(255,255,255,.02)}
+  .reveal-grid .rg-actual{font-family:'Anton';color:var(--gold)}
+  .reveal-grid .rg-foot{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:var(--navy);font-size:12px}
+  .reveal-grid .winner-cell{color:var(--green)}
+  .delta{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+
+  /* SPEED */
+  .sr-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start;margin-top:8px}
+  .scenario{background:linear-gradient(180deg,var(--navy) 0%,#0f1f30 100%);border:1.5px solid var(--line);border-radius:18px;padding:24px;position:relative}
+  .scenario .accent{position:absolute;top:0;left:0;width:100%;height:5px;border-radius:18px 18px 0 0;background:var(--purple)}
+  .scenario .who{font-family:'Anton';font-size:26px;text-transform:uppercase;line-height:1;margin-bottom:4px}
+  .scenario .role{color:var(--teal);font-family:'Archivo';font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+  .sblock{margin-bottom:14px}
+  .sblock .lbl{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:11px;color:var(--muted);margin-bottom:5px}
+  .sblock .val{font-size:14px;line-height:1.45}
+  .sblock .competing{background:rgba(255,77,77,.1);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13.5px;line-height:1.45}
+  .sr-right{display:flex;flex-direction:column;gap:18px}
+  .timer-box{background:linear-gradient(180deg,var(--navy) 0%,#0f1f30 100%);border:1.5px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+  .timer-display{font-family:'Anton';font-size:clamp(54px,9vw,82px);line-height:1;letter-spacing:2px}
+  .timer-display.warn{color:var(--gold)}
+  .timer-display.over{color:var(--red)}
+  .timer-controls{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .rubric{background:linear-gradient(180deg,var(--navy) 0%,#0f1f30 100%);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px}
+  .rubric h4{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:14px;margin-bottom:4px}
+  .rubric .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+  .check{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .check:last-of-type{border-bottom:none}
+  .check input{appearance:none;width:21px;height:21px;min-width:21px;border:2px solid var(--line);border-radius:6px;margin-top:1px;cursor:pointer;position:relative;transition:all .15s ease}
+  .check input:checked{background:var(--green);border-color:var(--green)}
+  .check input:checked::after{content:"✓";position:absolute;color:#04220c;font-size:14px;font-weight:bold;top:-1px;left:3px}
+  .check span{font-size:13.5px;line-height:1.4}
+  .score-readout{margin-top:16px;display:flex;align-items:baseline;justify-content:space-between}
+  .score-readout .big{font-family:'Anton';font-size:40px}
+  .score-readout .verdict{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:13px}
+
+  /* TRIVIA */
+  .scoreboard{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+  .team-chip{flex:1 1 0;min-width:150px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;position:relative;overflow:hidden;transition:border-color .25s ease, box-shadow .25s ease}
+  .team-chip.leader{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 30px rgba(244,162,12,.22)}
+  .team-chip .accent{position:absolute;top:0;left:0;width:100%;height:4px}
+  .team-chip .tname{font-family:'Archivo';font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .team-chip .crown{color:var(--gold);font-size:14px}
+  .team-chip .tscore{font-family:'Anton';font-size:clamp(26px,3.4vw,40px);line-height:1;margin-top:6px}
+  .board{display:grid;gap:10px}
+  .cat{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:.6px;text-align:center;background:var(--navy);border:1.5px solid var(--line);border-radius:12px;padding:16px 8px;font-size:clamp(11px,1.05vw,15px);min-height:74px;display:flex;align-items:center;justify-content:center;color:var(--teal);line-height:1.15}
+  .tile{font-family:'Anton';color:var(--gold);background:linear-gradient(180deg,#16293c 0%,#102031 100%);border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:clamp(22px,2.6vw,34px);min-height:84px;display:flex;align-items:center;justify-content:center;transition:transform .12s ease, box-shadow .25s ease, color .2s ease;position:relative}
+  .tile:hover:not(.spent){transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,180,216,.28);border-color:var(--teal);color:var(--teal-glow)}
+  .tile:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .tile.spent{color:var(--used);background:var(--used);cursor:default;border-color:#1a2b39}
+  .tile.spent::after{content:"✓";color:#2a4358;font-family:'Inter';font-size:20px}
+
+  .overlay{position:fixed;inset:0;background:rgba(5,11,17,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+  .overlay.show{display:flex;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .card-modal{width:min(900px,94vw);background:linear-gradient(180deg,var(--navy) 0%,#0f1f30 100%);border:2px solid var(--teal);border-radius:22px;padding:clamp(24px,4vw,46px);box-shadow:0 24px 80px rgba(0,0,0,.6);position:relative;animation:pop .28s cubic-bezier(.2,.8,.3,1.2)}
+  @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .card-modal .eyebrow{font-family:'Archivo';font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .card-modal .eyebrow .pts{color:var(--gold);font-family:'Anton';font-size:24px;letter-spacing:1px}
+  .card-modal .q{font-size:clamp(20px,2.7vw,32px);font-weight:600;line-height:1.3}
+  .card-modal .a{margin-top:22px;padding:20px 22px;border-left:4px solid var(--gold);background:rgba(244,162,12,.08);border-radius:0 12px 12px 0;font-size:clamp(15px,1.7vw,20px);line-height:1.45;display:none}
+  .card-modal .a.show{display:block;animation:fade .3s ease}
+  .card-modal .a strong{color:var(--gold)}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+  .award-label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:-2px}
+  .award{font-family:'Archivo';font-weight:700;font-size:13px;border-radius:10px;cursor:pointer;padding:10px 14px;border:1.5px solid var(--line);background:var(--navy2);color:var(--white);transition:all .15s ease;text-transform:uppercase;letter-spacing:.4px}
+  .award:hover{transform:translateY(-2px)}
+  .award.miss{border-color:var(--red);color:#ffb3b3}
+  .close-x{position:absolute;top:16px;right:18px;background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer;line-height:1}
+  .close-x:hover{color:var(--white)}
+
+  .setup-row{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  .setup-row label{font-family:'Archivo';font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px;color:var(--muted)}
+  .stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+  .stepper button{background:var(--navy);border:none;color:var(--white);font-size:22px;width:46px;height:46px;cursor:pointer;font-family:'Anton'}
+  .stepper button:hover{background:var(--navy2);color:var(--teal)}
+  .stepper .count{width:60px;text-align:center;font-family:'Anton';font-size:26px}
+  .team-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:22px;max-width:600px}
+  .team-inputs input{background:var(--navy);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--white);font-family:'Inter';font-size:15px;font-weight:500}
+  .team-inputs input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,180,216,.2)}
+
+  @media (max-width:820px){.sr-grid{grid-template-columns:1fr}.bingo-cell{font-size:9.5px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HUB -->
+<div class="hub-wrap" id="hub">
+  <div class="hub-kicker">FloSports Recruiting · Training Games</div>
+  <h1 class="hub-title">Generational<br><span>Game Show</span></h1>
+  <p class="hub-lede">Pick a game. Each one drives a different part of the message — and gets the room out of their seats.</p>
+  <div class="games">
+    <div class="game-card" tabindex="0" data-go="wager">
+      <div class="accent" style="background:var(--gold)"></div>
+      <div class="gnum">01</div><h3>The Opening Wager</h3>
+      <p>Before you reveal the workforce data, teams bet on each generation’s share at FloSports. Closest total wins — and banks bragging rights for the whole session.</p>
+      <span class="tag">Best as an opener →</span>
+    </div>
+    <div class="game-card" tabindex="0" data-go="trivia">
+      <div class="accent" style="background:var(--green)"></div>
+      <div class="gnum">02</div><h3>Trivia Board</h3>
+      <p>The quick-fire board you liked — <strong>Myth or Fact</strong> and <strong>Risky or Safe?</strong> Team scoring, reveal-the-answer, winner screen.</p>
+      <span class="tag">Quick review →</span>
+    </div>
+  </div>
+  <div class="hub-foot">Built for projecting in the room. Works offline once loaded — no sign-in, nothing saved. Use one game per segment, or string them across both sessions for a running competition.</div>
+</div>
+
+<!-- WAGER -->
+<div class="stage hidden" id="wager">
+  <div class="scorebug-top">
+    <div class="brandmark"><div class="bar"></div><div><h1>The Opening <span>Wager</span></h1><div class="sub">Guess the workforce mix</div></div></div>
+    <div class="header-actions"><button class="btn btn-ghost back">← Hub</button></div>
+  </div>
+  <div id="wagerSetup">
+    <div class="section-head"><span class="pill">Step 1</span><h2>Who’s Playing?</h2></div>
+    <p class="lead">Each team will bet on what percentage of FloSports each generation makes up. Set up your teams, then place your bets.</p>
+    <div class="setup-row"><label>Teams</label><div class="stepper"><button type="button" id="wDec" aria-label="Fewer teams">–</button><div class="count" id="wCount">3</div><button type="button" id="wInc" aria-label="More teams">+</button></div></div>
+    <div class="team-inputs" id="wTeamInputs"></div>
+    <button class="btn btn-teal" id="wStart">Place Your Bets</button>
+  </div>
+  <div id="wagerPlay" class="hidden">
+    <div class="section-head"><span class="pill">Step 2</span><h2>Place Your Bets</h2></div>
+    <p class="lead">Bet the share of FloSports each generation represents. Aim for the four to total 100%. <strong>Lowest total error wins.</strong></p>
+    <div class="wager-teams" id="wagerTeams"></div>
+    <button class="btn btn-gold" id="wReveal" style="font-size:15px;padding:14px 30px">Reveal the Real Numbers</button>
+    <div class="hidden" id="wagerResult"></div>
+  </div>
+</div>
+
+<!-- TRIVIA -->
+<div class="stage hidden" id="trivia">
+  <div class="scorebug-top">
+    <div class="brandmark"><div class="bar"></div><div><h1>Trivia <span>Board</span></h1><div class="sub">Myth or Fact · Risky or Safe?</div></div></div>
+    <div class="header-actions"><button class="btn btn-ghost" id="tRestart">Restart</button><button class="btn btn-gold" id="tFinish">See Results</button><button class="btn btn-ghost back">← Hub</button></div>
+  </div>
+  <div id="triviaSetup">
+    <div class="section-head"><span class="pill">Setup</span><h2>Name Your Teams</h2></div>
+    <p class="lead">Pick squads, play the board, award points on each reveal.</p>
+    <div class="setup-row"><label>Teams</label><div class="stepper"><button type="button" id="tDec" aria-label="Fewer teams">–</button><div class="count" id="tCount">3</div><button type="button" id="tInc" aria-label="More teams">+</button></div></div>
+    <div class="team-inputs" id="tTeamInputs"></div>
+    <button class="btn btn-teal" id="tStart">Start the Board</button>
+  </div>
+  <div id="triviaPlay" class="hidden">
+    <div class="scoreboard" id="tScoreboard"></div>
+    <div class="board" id="tBoard"></div>
+  </div>
+</div>
+
+<!-- Q MODAL -->
+<div class="overlay" id="overlay">
+  <div class="card-modal" role="dialog" aria-modal="true" aria-labelledby="qText">
+    <button class="close-x" id="closeX" aria-label="Close">×</button>
+    <div class="eyebrow"><span id="catLabel">CATEGORY</span><span class="pts" id="ptsLabel">100</span></div>
+    <div class="q" id="qText">Question</div>
+    <div class="a" id="aText"></div>
+    <div class="controls" id="controls"></div>
+  </div>
+</div>
+
+<!-- WINNER -->
+<div class="overlay" id="winOverlay">
+  <div class="card-modal" style="text-align:center">
+    <div class="eyebrow" style="justify-content:center">Final Score</div>
+    <div class="q" id="winTitle" style="margin-bottom:18px">We Have a Winner</div>
+    <div id="winnerList" style="display:flex;flex-direction:column;gap:10px;max-width:440px;margin:0 auto 24px"></div>
+    <button class="btn btn-teal" id="winClose">Back to Board</button>
+  </div>
+</div>
+
+<script>
+const screens=['hub','wager','trivia'];
+function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+document.querySelectorAll('.game-card').forEach(c=>{
+  const go=()=>{const t=c.dataset.go;show(t);};
+  c.addEventListener('click',go);
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+});
+document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show('hub')));
+
+/* WAGER */
+const GENS=[{name:"Gen Z",actual:25.78,color:"#00B4D8"},{name:"Millennials",actual:55.37,color:"#F4A20C"},{name:"Gen X",actual:16.95,color:"#0077A8"},{name:"Boomers",actual:1.91,color:"#1A2E45"}];
+const WCOLORS=["#00B4D8","#F4A20C","#34C759","#9B5DE5"];
+let wNum=3,wTeams=[];
+const wCountEl=document.getElementById('wCount');
+function renderWInputs(){wCountEl.textContent=wNum;const box=document.getElementById('wTeamInputs');box.innerHTML='';for(let i=0;i<wNum;i++){const inp=document.createElement('input');inp.placeholder='Team '+(i+1)+' name';inp.maxLength=18;box.appendChild(inp);}}
+document.getElementById('wInc').onclick=()=>{if(wNum<4){wNum++;renderWInputs();}};
+document.getElementById('wDec').onclick=()=>{if(wNum>2){wNum--;renderWInputs();}};
+renderWInputs();
+document.getElementById('wStart').onclick=()=>{
+  wTeams=[];document.querySelectorAll('#wTeamInputs input').forEach((inp,i)=>wTeams.push({name:inp.value.trim()||('Team '+(i+1)),color:WCOLORS[i],guesses:[null,null,null,null]}));
+  buildWagerCards();
+  document.getElementById('wagerSetup').classList.add('hidden');document.getElementById('wagerPlay').classList.remove('hidden');
+  document.getElementById('wagerResult').classList.add('hidden');document.getElementById('wReveal').classList.remove('hidden');
+};
+function buildWagerCards(){
+  const box=document.getElementById('wagerTeams');box.innerHTML='';
+  wTeams.forEach((t,ti)=>{const card=document.createElement('div');card.className='wcard';let rows='';
+    GENS.forEach((g,gi)=>{rows+='<div class="guess-row"><label><span class="dot" style="background:'+g.color+'"></span>'+g.name+'</label><div class="guess-input"><input type="number" min="0" max="100" data-t="'+ti+'" data-g="'+gi+'" aria-label="'+t.name+' guess for '+g.name+'"><span class="pct">%</span></div></div>';});
+    card.innerHTML='<div class="accent" style="background:'+t.color+'"></div><h4 style="color:'+t.color+'">'+escapeHtml(t.name)+'</h4>'+rows+'<div class="sumline" data-sum="'+ti+'">Total: 0%</div>';
+    box.appendChild(card);});
+  box.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{
+    const ti=+inp.dataset.t,gi=+inp.dataset.g;wTeams[ti].guesses[gi]=inp.value===''?null:Math.max(0,Math.min(100,+inp.value));
+    const sum=wTeams[ti].guesses.reduce((a,b)=>a+(b||0),0);const el=box.querySelector('[data-sum="'+ti+'"]');
+    el.textContent='Total: '+Math.round(sum)+'%';el.classList.toggle('bad',Math.abs(sum-100)>0.5);}));
+}
+document.getElementById('wReveal').onclick=()=>{
+  const results=wTeams.map(t=>{let err=0;GENS.forEach((g,gi)=>{err+=Math.abs((t.guesses[gi]||0)-g.actual);});return {team:t,err};});
+  const minErr=Math.min(...results.map(r=>r.err));
+  const closest=GENS.map((g,gi)=>{let best=-1,bd=1e9;wTeams.forEach((t,ti)=>{const d=Math.abs((t.guesses[gi]||0)-g.actual);if(d<bd){bd=d;best=ti;}});return best;});
+  let html='<div class="reveal-grid" style="grid-template-columns:1.4fr repeat('+wTeams.length+',1fr)">';
+  html+='<div class="rg-head">Generation</div>';
+  wTeams.forEach(t=>html+='<div class="rg-head" style="color:'+t.color+'">'+escapeHtml(t.name)+'</div>');
+  GENS.forEach((g,gi)=>{
+    html+='<div class="rg-gen"><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+g.color+';margin-right:7px"></span>'+g.name+' <span class="rg-actual">'+g.actual+'%</span></div>';
+    wTeams.forEach((t,ti)=>{const guess=t.guesses[gi];const d=guess==null?'—':('Δ '+Math.abs(guess-g.actual).toFixed(1));const win=closest[gi]===ti?' class="winner-cell"':'';
+      html+='<div'+win+'>'+(guess==null?'—':guess+'%')+'<span class="delta">'+d+'</span></div>';});
+  });
+  html+='<div class="rg-foot">Total error</div>';
+  results.forEach(r=>{html+='<div class="rg-foot'+(r.err===minErr?' winner-cell':'')+'">'+r.err.toFixed(1)+'</div>';});
+  html+='</div>';
+  const winners=results.filter(r=>r.err===minErr).map(r=>r.team.name);
+  html+='<div style="text-align:center;font-family:Anton;font-size:30px;color:var(--gold);margin-top:20px;text-transform:uppercase">'+(winners.length>1?'Tie: '+winners.join(' & '):escapeHtml(winners[0])+' wins the wager!')+'</div>';
+  const res=document.getElementById('wagerResult');res.innerHTML=html;res.classList.remove('hidden');document.getElementById('wReveal').classList.add('hidden');
+};
+
+/* TRIVIA */
+const CATEGORIES=[
+  {name:"Myth or Fact",q:[
+    {q:"“Gen Z has no work ethic.” Myth or fact?",a:"<strong>MYTH.</strong> They show high engagement; the real issue is unclear expectations, not laziness."},
+    {q:"“Gen Z is motivated only by money.” Myth or fact?",a:"<strong>MYTH.</strong> Per McKinsey, they just talk about pay openly. Purpose ranks equally high."},
+    {q:"“There is more variation within a generation than between generations.” Myth or fact?",a:"<strong>FACT.</strong> The core finding behind the contested-science caveat (National Academies, 2020)."},
+    {q:"“Older workers are less productive and more expensive.” Myth or fact?",a:"<strong>MYTH.</strong> And believing it is, literally, an ADEA lawsuit waiting to happen."},
+    {q:"“Millennials are entitled job-hoppers.” Myth or fact?",a:"<strong>MYTH.</strong> They entered in the Great Recession — tenure tracks economic conditions, not attitude."}
+  ]},
+  {name:"Risky or Safe?",q:[
+    {q:"Job-post phrase: “Recent graduate.” Risky or safe?",a:"<strong>RISKY.</strong> Implies age under ~24. Use “early-career professional” instead."},
+    {q:"Job-post phrase: “Digital native.” Risky or safe?",a:"<strong>RISKY.</strong> Implies a birth era. Use “strong digital proficiency.”"},
+    {q:"Job-post phrase: “We’re looking for culture fit.” Risky or safe?",a:"<strong>RISKY-ish.</strong> Prefer “culture add” — “fit” has been used to exclude diverse candidates."},
+    {q:"Job-post phrase: “Demonstrated proficiency in X.” Risky or safe?",a:"<strong>SAFE.</strong> Skills-based language — exactly what you want."},
+    {q:"Screening candidates by “Class of [year].” Risky or safe?",a:"<strong>RISKY (high).</strong> Graduation year is an age proxy. Never screen on it."}
+  ]}
+];
+const POINTS=[100,200,300,400,500];
+const TEAM_COLORS=["#00B4D8","#F4A20C","#34C759","#9B5DE5"];
+let teams=[],numTeams=3,activeCell=null;const spent=new Set();
+const tCountEl=document.getElementById('tCount');
+function renderTInputs(){tCountEl.textContent=numTeams;const box=document.getElementById('tTeamInputs');box.innerHTML='';for(let i=0;i<numTeams;i++){const inp=document.createElement('input');inp.placeholder='Team '+(i+1)+' name';inp.maxLength=18;box.appendChild(inp);}}
+document.getElementById('tInc').onclick=()=>{if(numTeams<4){numTeams++;renderTInputs();}};
+document.getElementById('tDec').onclick=()=>{if(numTeams>2){numTeams--;renderTInputs();}};
+renderTInputs();
+document.getElementById('tStart').onclick=()=>{
+  teams=[];document.querySelectorAll('#tTeamInputs input').forEach((inp,i)=>teams.push({name:inp.value.trim()||('Team '+(i+1)),score:0,color:TEAM_COLORS[i]}));
+  spent.clear();document.getElementById('triviaSetup').classList.add('hidden');document.getElementById('triviaPlay').classList.remove('hidden');
+  buildBoard();renderScores();
+};
+function renderScores(){
+  const sb=document.getElementById('tScoreboard');const max=Math.max(...teams.map(t=>t.score));sb.innerHTML='';
+  teams.forEach(t=>{const leader=t.score===max&&max>0;const chip=document.createElement('div');chip.className='team-chip'+(leader?' leader':'');
+    chip.innerHTML='<div class="accent" style="background:'+t.color+'"></div><div class="tname">'+(leader?'<span class="crown">★</span>':'')+escapeHtml(t.name)+'</div><div class="tscore" style="color:'+t.color+'">'+t.score+'</div>';sb.appendChild(chip);});
+}
+function buildBoard(){
+  const board=document.getElementById('tBoard');board.innerHTML='';board.style.gridTemplateColumns='repeat('+CATEGORIES.length+',1fr)';
+  CATEGORIES.forEach(cat=>{const c=document.createElement('div');c.className='cat';c.textContent=cat.name;board.appendChild(c);});
+  for(let r=0;r<POINTS.length;r++)for(let c=0;c<CATEGORIES.length;c++){const key=c+'-'+r;const tile=document.createElement('button');tile.className='tile'+(spent.has(key)?' spent':'');tile.textContent=spent.has(key)?'':POINTS[r];tile.setAttribute('aria-label',CATEGORIES[c].name+' for '+POINTS[r]+' points');if(!spent.has(key))tile.onclick=()=>openQuestion(c,r,tile);board.appendChild(tile);}
+}
+const overlay=document.getElementById('overlay');
+function openQuestion(c,r,tileEl){const item=CATEGORIES[c].q[r];activeCell={c,r,tileEl,pts:POINTS[r]};document.getElementById('catLabel').textContent=CATEGORIES[c].name;document.getElementById('ptsLabel').textContent=POINTS[r];document.getElementById('qText').textContent=item.q;const aEl=document.getElementById('aText');aEl.innerHTML=item.a;aEl.classList.remove('show');buildControls(false);overlay.classList.add('show');}
+function buildControls(revealed){
+  const ctr=document.getElementById('controls');ctr.innerHTML='';
+  if(!revealed){const rb=document.createElement('button');rb.className='btn btn-teal';rb.id='revealBtn';rb.textContent='Reveal Answer';rb.onclick=()=>{document.getElementById('aText').classList.add('show');buildControls(true);};ctr.appendChild(rb);}
+  else{const lbl=document.createElement('div');lbl.className='award-label';lbl.textContent='Award '+activeCell.pts+' points to:';ctr.appendChild(lbl);
+    teams.forEach((t,i)=>{const b=document.createElement('button');b.className='award';b.textContent=t.name;b.style.borderColor=t.color;b.onclick=()=>award(i);ctr.appendChild(b);});
+    const miss=document.createElement('button');miss.className='award miss';miss.textContent='No one';miss.onclick=()=>award(-1);ctr.appendChild(miss);}
+}
+function award(idx){if(idx>=0)teams[idx].score+=activeCell.pts;spent.add(activeCell.c+'-'+activeCell.r);activeCell.tileEl.classList.add('spent');activeCell.tileEl.textContent='';activeCell.tileEl.onclick=null;closeModal();renderScores();if(spent.size===CATEGORIES.length*POINTS.length)showWinner();}
+function closeModal(){overlay.classList.remove('show');activeCell=null;}
+document.getElementById('closeX').onclick=closeModal;
+overlay.onclick=e=>{if(e.target===overlay)closeModal();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('show'))closeModal();});
+function showWinner(){
+  const sorted=[...teams].sort((a,b)=>b.score-a.score);const list=document.getElementById('winnerList');list.innerHTML='';
+  sorted.forEach((t,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;background:var(--navy);border:1.5px solid '+(i===0?'var(--gold)':'var(--line)')+';border-radius:12px;padding:14px 20px;font-family:Archivo;font-weight:700';row.innerHTML='<div><span style="font-family:Anton;color:'+(i===0?'var(--gold)':'var(--muted)')+';margin-right:12px">'+(i+1)+'</span>'+escapeHtml(t.name)+'</div><div style="font-family:Anton;font-size:24px;color:'+t.color+'">'+t.score+'</div>';list.appendChild(row);});
+  const tied=sorted.length>1&&sorted[0].score===sorted[1].score;
+  document.getElementById('winTitle').innerHTML=tied?'It’s a Tie!':escapeHtml(sorted[0].name)+' Wins!';
+  document.getElementById('winOverlay').classList.add('show');
+}
+document.getElementById('tFinish').onclick=showWinner;
+document.getElementById('winClose').onclick=()=>document.getElementById('winOverlay').classList.remove('show');
+document.getElementById('tRestart').onclick=()=>{document.getElementById('winOverlay').classList.remove('show');document.getElementById('triviaPlay').classList.add('hidden');document.getElementById('triviaSetup').classList.remove('hidden');};
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+</script>
+</body>
+</html>
